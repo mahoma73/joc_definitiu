@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://b38lb1bb8v3cw"]
+
+[ext_resource type="Texture2D" uid="uid://dwl5836k44vpd" path="res://Boca_del_infierno_ilust1.webp" id="1_bn2ci"]
+[ext_resource type="Script" uid="uid://bvtv687a27eyu" path="res://poma.gd" id="1_ncd8m"]
+[ext_resource type="Texture2D" uid="uid://c2vb0v3insbce" path="res://poma.png" id="1_vcvuf"]
+[ext_resource type="Script" uid="uid://cj2lo43ky4s6s" path="res://bomba.gd" id="4_0o1sf"]
+[ext_resource type="Texture2D" uid="uid://phivkm7hteoa" path="res://bomba.webp" id="4_bn2ci"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ncd8m"]
+radius = 212.03773
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x1pvp"]
+radius = 212.03773
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gdy83"]
+radius = 228.82083
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0o1sf"]
+radius = 41.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_js8yg"]
+radius = 43.011627
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0o1sf"]
+size = Vector2(102, 27.793068)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bn2ci"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0o1sf"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_js8yg"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_x1pvp"]
+normal = Vector2(-1, 0)
+
+[node name="Node2D" type="Node2D" unique_id=1517475100]
+
+[node name="fons" type="Sprite2D" parent="." unique_id=1264134111]
+position = Vector2(575.99994, 323.99997)
+scale = Vector2(0.96, 0.71999997)
+texture = ExtResource("1_bn2ci")
+
+[node name="poma" type="CharacterBody2D" parent="." unique_id=1724820771]
+position = Vector2(930, 211)
+scale = Vector2(0.25, 0.25)
+script = ExtResource("1_ncd8m")
+
+[node name="poma(imatge)" type="Sprite2D" parent="poma" unique_id=29052105]
+texture = ExtResource("1_vcvuf")
+
+[node name="cos" type="CollisionShape2D" parent="poma" unique_id=1869458887]
+position = Vector2(0, 16)
+shape = SubResource("CircleShape2D_ncd8m")
+
+[node name="Area2D" type="Area2D" parent="poma" unique_id=202378519]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="poma/Area2D" unique_id=2061131153]
+position = Vector2(0, 16)
+shape = SubResource("CircleShape2D_x1pvp")
+
+[node name="bomba" type="CharacterBody2D" parent="." unique_id=1703694783]
+script = ExtResource("4_0o1sf")
+
+[node name="bomba(imatge)" type="Sprite2D" parent="bomba" unique_id=1628025]
+position = Vector2(201, 196.99998)
+scale = Vector2(0.35, 0.354)
+texture = ExtResource("4_bn2ci")
+
+[node name="cos" type="CollisionShape2D" parent="bomba" unique_id=977073000]
+position = Vector2(179, 204)
+scale = Vector2(0.49414063, 0.49804688)
+shape = SubResource("CircleShape2D_gdy83")
+
+[node name="tictac" type="CollisionShape2D" parent="bomba" unique_id=1139139298]
+position = Vector2(335, 181)
+shape = SubResource("CircleShape2D_0o1sf")
+
+[node name="tictac2" type="CollisionShape2D" parent="bomba" unique_id=1856747166]
+position = Vector2(330, 266)
+shape = SubResource("CircleShape2D_0o1sf")
+
+[node name="cama" type="CollisionShape2D" parent="bomba" unique_id=1052593184]
+position = Vector2(75, 290)
+shape = SubResource("CircleShape2D_js8yg")
+
+[node name="cama2" type="CollisionShape2D" parent="bomba" unique_id=510614930]
+position = Vector2(252, 334)
+shape = SubResource("CircleShape2D_js8yg")
+
+[node name="metxa" type="CollisionShape2D" parent="bomba" unique_id=1526250067]
+position = Vector2(191.82574, 83.09624)
+rotation = 0.082936786
+shape = SubResource("RectangleShape2D_0o1sf")
+
+[node name="limits(0, 0)" type="StaticBody2D" parent="." unique_id=1037779930]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="limits(0, 0)" unique_id=1501936950]
+shape = SubResource("WorldBoundaryShape2D_bn2ci")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="limits(0, 0)" unique_id=267050115]
+shape = SubResource("WorldBoundaryShape2D_0o1sf")
+
+[node name="limits(1152, 648)" type="StaticBody2D" parent="." unique_id=1182812001]
+position = Vector2(1152, 648)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="limits(1152, 648)" unique_id=994310272]
+shape = SubResource("WorldBoundaryShape2D_js8yg")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="limits(1152, 648)" unique_id=109426845]
+shape = SubResource("WorldBoundaryShape2D_x1pvp")
+
+[connection signal="body_entered" from="poma/Area2D" to="poma" method="_on_area_2d_body_entered"]
